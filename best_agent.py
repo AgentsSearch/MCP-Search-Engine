@@ -9,11 +9,10 @@ from langchain_core.callbacks import BaseCallbackHandler
 
 
 SERVERS = [
-    {"name": "time_mcp", "description": "An MCP server for time loading", "link": "http://127.0.0.1:9000/mcp"},
-    {"name": "math_mcp", "description": "An MCP server for math calculations", "link": "http://127.0.0.1:8000/mcp"},
-
-    # add more:
-    # {"name": "...", "description": "...", "link": "http://127.0.0.1:9000/mcp"},
+  {"name": "math_tools", "description": "Math operations and statistics on numeric lists", "link": "http://127.0.0.1:8000/mcp"},
+  {"name": "time_tools", "description": "Time utilities like current UTC time and unix timestamps", "link": "http://127.0.0.1:9000/mcp"},
+  {"name": "text_tools", "description": "Text cleanup, word counting, and keyword extraction", "link": "http://127.0.0.1:9100/mcp"},
+  {"name": "web_tools", "description": "Fetch text from a URL for answering questions about web pages", "link": "http://127.0.0.1:9200/mcp"},
 ]
 
 
