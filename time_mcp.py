@@ -1,29 +1,19 @@
-# mcp_http_server.py
+# mcp_time_tools.py
 from datetime import datetime, timezone
-import random
-import math
-import os
-
 from mcp.server.fastmcp import FastMCP
+from mcp_server_base import serve
 
-mcp = FastMCP("TimeTools")
+mcp = FastMCP("time_tools")
 
 @mcp.tool()
 def now_utc() -> str:
-    """Current UTC time."""
+    """Current UTC time (ISO 8601)."""
     return datetime.now(timezone.utc).isoformat()
 
+@mcp.tool()
+def unix_timestamp() -> int:
+    """Current Unix timestamp (UTC)."""
+    return int(datetime.now(timezone.utc).timestamp())
 
-# ---------------- ASGI app ----------------
-# Streamable HTTP MCP lives under /mcp
-app = mcp.streamable_http_app()
-
-# ---------------- Run with python ----------------
 if __name__ == "__main__":
-    import uvicorn
-
-    host = os.getenv("MCP_HOST", "127.0.0.1")
-    port = int(os.getenv("MCP_PORT", "9000"))
-
-    # Note: when running from inside the file, pass the ASGI app object directly.
-    uvicorn.run(app, host=host, port=port)
+    serve(mcp, default_port=9000)

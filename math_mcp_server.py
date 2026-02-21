@@ -1,14 +1,10 @@
-# mcp_http_server.py
-from datetime import datetime, timezone
-import random
+# mcp_math_tools.py
 import math
-import os
-
+from statistics import mean, median
 from mcp.server.fastmcp import FastMCP
+from mcp_server_base import serve
 
-mcp = FastMCP("UtilityTools")
-
-# ---------------- Tools ----------------
+mcp = FastMCP("math_tools")
 
 @mcp.tool()
 def add(a: float, b: float) -> float:
@@ -22,19 +18,19 @@ def multiply(a: float, b: float) -> float:
 
 @mcp.tool()
 def sqrt(x: float) -> float:
-    """Square root of a number."""
+    """Square root."""
     return math.sqrt(x)
 
-# ---------------- ASGI app ----------------
-# Streamable HTTP MCP lives under /mcp
-app = mcp.streamable_http_app()
+@mcp.tool()
+def stats(values: list[float]) -> dict:
+    """Return simple stats for a list: mean, median, min, max, count."""
+    return {
+        "count": len(values),
+        "min": min(values),
+        "max": max(values),
+        "mean": mean(values),
+        "median": median(values),
+    }
 
-# ---------------- Run with python ----------------
 if __name__ == "__main__":
-    import uvicorn
-
-    host = os.getenv("MCP_HOST", "127.0.0.1")
-    port = int(os.getenv("MCP_PORT", "8000"))
-
-    # Note: when running from inside the file, pass the ASGI app object directly.
-    uvicorn.run(app, host=host, port=port)
+    serve(mcp, default_port=8000)
